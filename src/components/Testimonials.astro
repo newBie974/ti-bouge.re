@@ -59,28 +59,42 @@ const jsonLd = {
 }
 ---
 <Section id="avis" title="Ce que disent les Réunionnais" bg={bg} eyebrow={eyebrow}>
-  <div class="grid">
-    {reviews.map((r) => (
-      <figure class="card">
-        <div class="stars num" aria-label={`${r.stars} sur 5`}>
-          {'★'.repeat(r.stars)}<span class="star-off">{'★'.repeat(5 - r.stars)}</span>
-        </div>
-        <blockquote>{r.quote}</blockquote>
-        <figcaption class="who num">
-          <strong>{r.name}</strong> · {r.city}
-        </figcaption>
-      </figure>
-    ))}
+  <div class="rail-wrap">
+    <div class="rail" role="list" aria-label="Avis d'utilisateurs">
+      {reviews.map((r) => (
+        <figure class="card" role="listitem">
+          <div class="stars num" aria-label={`${r.stars} sur 5`}>
+            {'★'.repeat(r.stars)}<span class="star-off">{'★'.repeat(5 - r.stars)}</span>
+          </div>
+          <blockquote>{r.quote}</blockquote>
+          <figcaption class="who num">
+            <strong>{r.name}</strong> · {r.city}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
   </div>
+  <p class="hint num" aria-hidden="true">← Fais défiler pour voir tous les avis →</p>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 </Section>
 <style>
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: var(--sp-lg);
+  .rail-wrap {
+    /* déborde jusqu'aux bords de l'écran pour un vrai effet carrousel */
+    margin-inline: calc(-1 * var(--sp-lg));
   }
+  .rail {
+    display: flex;
+    gap: var(--sp-lg);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: var(--sp-sm) var(--sp-lg) var(--sp-lg);
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .rail::-webkit-scrollbar { display: none; }
   .card {
+    flex: 0 0 300px;
+    scroll-snap-align: start;
     background: var(--paper);
     border: 1px solid var(--ink-line);
     border-radius: var(--radius-lg, 16px);
@@ -88,10 +102,17 @@ const jsonLd = {
     display: flex;
     flex-direction: column;
     gap: var(--sp-sm);
+    box-shadow: 0 6px 18px rgba(30, 27, 22, 0.05);
   }
   .stars { color: var(--mango-deep); font-size: 15px; letter-spacing: 2px; }
   .star-off { color: var(--ink-line); }
-  blockquote { margin: 0; font-size: 16px; line-height: 1.5; }
-  .who { font-size: 13px; color: var(--ink-soft); margin-top: auto; }
+  blockquote { margin: 0; font-size: 16px; line-height: 1.55; flex: 1; }
+  .who { font-size: 13px; color: var(--ink-soft); margin-top: var(--sp-sm); }
   .who strong { color: var(--ink); }
+  .hint { font-size: 12px; color: var(--ink-soft); text-align: center; margin-top: var(--sp-xs, 4px); }
+  @media (min-width: 900px) {
+    /* sur grand écran : cartes plus larges, indice masqué */
+    .card { flex-basis: 340px; }
+    .hint { display: none; }
+  }
 </style>
