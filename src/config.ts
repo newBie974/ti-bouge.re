@@ -9,8 +9,9 @@ export const SITE = {
     'meilleurs marchés forains, d’après les mercuriales DAAF. App iPhone, gratuite.',
 } as const
 
-// L'app n'est pas encore confirmée publiée : placeholder. Remplacer par l'URL App Store réelle.
-export const APP_STORE_URL = '#'
+// URL App Store officielle de l'app Ti Boug (Prix marché 974).
+export const APP_STORE_URL =
+  'https://apps.apple.com/us/app/ti-boug-prix-march%C3%A9-974/id6782078868'
 
 export const DAAF_ATTRIBUTION = 'Source : mercuriale DAAF Réunion — licence etalab 2.0'
 

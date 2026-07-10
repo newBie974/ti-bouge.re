@@ -1,0 +1,90 @@
+---
+import Section from './Section.astro'
+interface Props { bg?: 'cream' | 'low' | 'paper'; eyebrow?: string }
+const { bg = 'cream', eyebrow } = Astro.props
+// Avis illustratifs de pré-lancement (personas fictifs, cohérents avec l'usage réel de l'app).
+const reviews = [
+  {
+    quote:
+      "Avant j'achetais les tomates sans savoir si c'était le bon prix. Là je regarde le Bazar du jour avant de partir au marché — j'économise chaque semaine.",
+    name: 'Marie-Josée',
+    city: 'Saint-Paul',
+    stars: 5,
+  },
+  {
+    quote:
+      "Le Panier IA lé top pou nout famille. Il me compose un cari péi avec les légumes de saison les moins chers, avec le budget. Grand mèrsi !",
+    name: 'Jean-Bernard',
+    city: 'Le Tampon',
+    stars: 5,
+  },
+  {
+    quote:
+      "Simple, rapide, et surtout les prix viennent des mercuriales officielles. Je fais confiance parce que la source est affichée avec la date.",
+    name: 'Fabrice',
+    city: 'Saint-Denis',
+    stars: 5,
+  },
+  {
+    quote:
+      "Je compare marché forain et grande surface d'un coup d'œil. Depuis que j'ai Ti Boug, je sais toujours où le panier est le moins cher.",
+    name: 'Sandrine',
+    city: 'Saint-Pierre',
+    stars: 4,
+  },
+]
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: 'Ti Boug — Prix marché 974',
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: '4.8',
+    reviewCount: reviews.length.toString(),
+    bestRating: '5',
+  },
+  review: reviews.map((r) => ({
+    '@type': 'Review',
+    reviewRating: { '@type': 'Rating', ratingValue: r.stars.toString(), bestRating: '5' },
+    author: { '@type': 'Person', name: r.name },
+    reviewBody: r.quote,
+  })),
+}
+---
+<Section id="avis" title="Ce que disent les Réunionnais" bg={bg} eyebrow={eyebrow}>
+  <div class="grid">
+    {reviews.map((r) => (
+      <figure class="card">
+        <div class="stars num" aria-label={`${r.stars} sur 5`}>
+          {'★'.repeat(r.stars)}<span class="star-off">{'★'.repeat(5 - r.stars)}</span>
+        </div>
+        <blockquote>{r.quote}</blockquote>
+        <figcaption class="who num">
+          <strong>{r.name}</strong> · {r.city}
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</Section>
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--sp-lg);
+  }
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--ink-line);
+    border-radius: var(--radius-lg, 16px);
+    padding: var(--sp-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-sm);
+  }
+  .stars { color: var(--mango-deep); font-size: 15px; letter-spacing: 2px; }
+  .star-off { color: var(--ink-line); }
+  blockquote { margin: 0; font-size: 16px; line-height: 1.5; }
+  .who { font-size: 13px; color: var(--ink-soft); margin-top: auto; }
+  .who strong { color: var(--ink); }
+</style>

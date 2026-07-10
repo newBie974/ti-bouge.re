@@ -9,6 +9,7 @@ import PublicData from '../components/PublicData.astro'
 import PremiumAI from '../components/PremiumAI.astro'
 import RecipesAI from '../components/RecipesAI.astro'
 import Faq from '../components/Faq.astro'
+import Testimonials from '../components/Testimonials.astro'
 import Attribution from '../components/Attribution.astro'
 import { SITE } from '../config'
 
@@ -76,9 +77,11 @@ const tickerItems = [
 
   <PublicData bg="low" eyebrow="06 · La source" />
 
-  <Faq bg="cream" eyebrow="07 · FAQ" />
+  <Testimonials bg="cream" eyebrow="07 · Avis" />
 
-  <Section id="apercu" title="L'app, sur iPhone" bg="low" eyebrow="08 · Télécharger">
+  <Faq bg="low" eyebrow="08 · FAQ" />
+
+  <Section id="apercu" title="L'app, sur iPhone" bg="cream" eyebrow="09 · Télécharger">
     <div class="split">
       <img class="split-img small" src="/avatar.png" alt="Ti Boug — app prix marché Réunion" width="500" height="500" loading="lazy" />
       <div class="split-text">
