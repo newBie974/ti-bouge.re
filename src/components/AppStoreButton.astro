@@ -5,17 +5,21 @@ const { label = "Télécharger sur l'App Store", note = false } = Astro.props
 // Tant que l'URL App Store n'est pas renseignée ('#'), on affiche un badge pré-lancement
 // non cliquable (« Bientôt sur l'App Store ») au lieu d'un lien mort.
 const pending = APP_STORE_URL === '#'
+// Logo Apple officiel (glyphe), hérite de la couleur du texte via `currentColor`.
+const appleLogo = '<svg class="apple-logo" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 49.5-84.4-18.5-26.4-46.6-41-83.7-43.9-35.2-2.8-73.7 20.5-87.7 20.5-14.8 0-49-20-75.6-20C73.5 141.4 28 184 28 268.5c0 25.5 4.7 51.9 14 79 12.5 35.9 57.5 124 104.5 122.5 24.6-.6 42-17.4 74-17.4 31.1 0 47.3 17.4 74.6 17.4 47.4-.7 88.1-80.7 100-116.7-63.5-29.9-63.4-87.9-63.4-89.6zM252 86c20.3-24.1 18.5-46 17.9-53.9-17.9 1-38.6 12.2-50.4 26C207.6 71.6 198 90 200 109.4c19.3 1.5 37.7-9.1 52-23.4z"/></svg>'
 ---
 <div class="cta-wrap">
   {pending
-    ? <span class="cta cta-pending">🍎 Bientôt sur l'App Store</span>
-    : <a class="cta" href={APP_STORE_URL}>{label}</a>}
+    ? <span class="cta cta-pending"><Fragment set:html={appleLogo} /> Bientôt sur l'App Store</span>
+    : <a class="cta" href={APP_STORE_URL}><Fragment set:html={appleLogo} /> {label}</a>}
   {note && <span class="cta-note num">Gratuit pour commencer</span>}
 </div>
 <style>
   .cta-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-md); }
   .cta {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
     background: var(--mango);
     color: var(--ink);
     font-family: var(--font-body);
@@ -26,5 +30,6 @@ const pending = APP_STORE_URL === '#'
   }
   a.cta:hover { background: var(--mango-deep); color: var(--paper); }
   .cta-pending { cursor: default; }
+  .apple-logo { width: 1em; height: 1.15em; display: block; flex: 0 0 auto; }
   .cta-note { font-size: 12px; color: var(--ink-soft); }
 </style>
