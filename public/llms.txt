@@ -8,7 +8,7 @@
 - Promesse : « Sak lé bon marché, ousa é kansa » (ce qui est bon marché, où et quand).
 - Zone : La Réunion (974), France.
 - Plateforme : iPhone / iOS (Android non disponible pour l'instant).
-- Prix : gratuit, sans création de compte, pour consulter les prix et le Bazar du jour. Assistant IA : 2 paniers gratuits, puis abonnement Premium pour un usage illimité.
+- Prix : gratuit, sans création de compte, pour consulter les prix et le Bazar du jour. Assistant IA : réservé au Premium (pas de panier gratuit), avec 7 jours d'essai gratuit sur l'abonnement, puis usage illimité.
 - Source des données : mercuriales officielles de la DAAF Réunion (Direction de l'alimentation, de l'agriculture et de la forêt), open data sous licence etalab 2.0. L'app ne fixe ni n'invente aucun prix ; la date réelle du relevé est toujours affichée.
 - Couverture : marchés forains (Saint-Paul, Saint-Pierre, Saint-Denis…) et grandes et moyennes surfaces.
 
