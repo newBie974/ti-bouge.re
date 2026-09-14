@@ -100,7 +100,12 @@ const tickerItems = [
         <a href="/confidentialite">Confidentialité</a> ·
         <a href="/conditions">Conditions d'utilisation</a>
       </nav>
-      <p class="num copyright">© 2026 SowDev. Tous droits réservés.</p>
+      <p class="num copyright">
+        © 2026 SowDev. Tous droits réservés. · Un projet d'<a
+          class="author"
+          href="https://aymeric.dijoux.dev">Aymeric Dijoux</a
+        >
+      </p>
     </div>
   </footer>
 
@@ -132,6 +137,8 @@ const tickerItems = [
   .split-img.small { width: 160px; height: 160px; }
   .footer { padding: var(--sp-xxl) 0; border-top: 1px solid var(--ink-line); }
   .footer p { font-size: 12px; color: var(--ink-soft); margin-top: var(--sp-sm); }
+  .footer .author { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .footer .author:hover { color: var(--mango-deep); }
   .footer-links { font-size: 12px; margin-top: var(--sp-md); }
   .footer-links a { color: var(--mango-deep); }
   .copyright { margin-top: var(--sp-sm); }
